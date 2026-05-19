@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>주식 컴플라이언스 시스템</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+
+  <!-- 로그인 화면 -->
+  <div id="page-login" class="page active">
+    <div class="login-wrap">
+      <div class="login-logo">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="8" fill="#1a1a1a"/><path d="M10 26L18 10L26 26" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="login-title">ComplianceDesk</span>
+      </div>
+      <p class="login-sub">임직원 주식 거래제한 관리 시스템</p>
+      <div class="card login-card">
+        <label class="field-label">이메일</label>
+        <input type="email" id="login-email" class="field-input" placeholder="이메일 주소" autocomplete="email" />
+        <label class="field-label" style="margin-top:14px;">비밀번호</label>
+        <input type="password" id="login-pw" class="field-input" placeholder="비밀번호" autocomplete="current-password" />
+        <div id="login-error" class="error-msg" style="display:none;">이메일 또는 비밀번호를 확인해 주세요.</div>
+        <button class="btn-primary" id="login-btn" style="margin-top:20px; width:100%;">로그인</button>
+      </div>
+      <p class="login-hint">계정 문의: 컴플라이언스팀</p>
+    </div>
+  </div>
+
+  <!-- 관리자 화면 -->
+  <div id="page-admin" class="page">
+    <nav class="topnav">
+      <div class="nav-brand">
+        <svg width="22" height="22" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="8" fill="#1a1a1a"/><path d="M10 26L18 10L26 26" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>ComplianceDesk</span>
+        <span class="role-badge admin">관리자</span>
+      </div>
+      <button class="btn-ghost" id="admin-logout">로그아웃</button>
+    </nav>
+    <div class="tab-bar">
+      <button class="tab active" data-tab="dashboard">현황</button>
+      <button class="tab" data-tab="blacklist">블랙리스트</button>
+      <button class="tab" data-tab="holdings">임직원 보유주식</button>
+      <button class="tab" data-tab="alerts">알람 내역</button>
+    </div>
+    <div class="content">
+      <div id="tab-dashboard" class="tab-panel active"></div>
+      <div id="tab-blacklist" class="tab-panel"></div>
+      <div id="tab-holdings" class="tab-panel"></div>
+      <div id="tab-alerts" class="tab-panel"></div>
+    </div>
+  </div>
+
+  <!-- 임직원 화면 -->
+  <div id="page-emp" class="page">
+    <nav class="topnav">
+      <div class="nav-brand">
+        <svg width="22" height="22" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="8" fill="#1a1a1a"/><path d="M10 26L18 10L26 26" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 21h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>ComplianceDesk</span>
+        <span class="role-badge emp">임직원</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span id="emp-name-display" class="nav-username"></span>
+        <button class="btn-ghost" id="emp-logout">로그아웃</button>
+      </div>
+    </nav>
+    <div class="tab-bar">
+      <button class="tab active" data-tab="search">거래제한 검색</button>
+      <button class="tab" data-tab="my-holdings">내 보유주식</button>
+      <button class="tab" data-tab="my-alerts">알람함 <span id="alert-badge" class="badge" style="display:none;"></span></button>
+    </div>
+    <div class="content">
+      <div id="tab-search" class="tab-panel active"></div>
+      <div id="tab-my-holdings" class="tab-panel"></div>
+      <div id="tab-my-alerts" class="tab-panel"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="src/config.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
